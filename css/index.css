@@ -1,0 +1,57 @@
+:root{
+    --text: #f8fafc;
+    --default-font: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --accent: #c9441e;
+    --accent-light: #f15a2d;
+    --muted: #aebec5;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.14)
+}
+body {
+    min-height: 100vh;
+    color: var(--text);
+    background: radial-gradient(circle at 20% 20%, rgba(201, 68, 30, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.08), transparent 24%),
+        linear-gradient(135deg, #04161b 0%, #084b56 55%, #031316 100%);
+    overflow-x: hidden;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 46px 46px;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Animation */
+
+.animation-ping{
+    animation: animation-ping cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation-duration: 1.8s;
+}
+
+@keyframes animation-ping {
+  75%, 100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+.hero-text{
+    background: linear-gradient(90deg, #fff 0%, #ffd1c3 38%, var(--accent-light) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.right-control::before{
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -80px;
+    top: -80px;
+    background: radial-gradient(circle, rgba(201,68,30,0.35), transparent 70%);
+    filter: blur(6px);
+}
